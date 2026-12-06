@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | ResearchHub{% endblock %}
+
+{% block content %}
+
+<section class="auth-section register-auth">
+
+    <div class="auth-visual">
+        <span class="auth-label">JOIN OUR RESEARCH COMMUNITY</span>
+
+        <h1>Start your<br><span>journey here.</span></h1>
+
+        <p>
+            Create your account and explore energy data,
+            battery performance, and meaningful research insights.
+        </p>
+
+        <div class="auth-art">
+            <div class="auth-yellow-circle"></div>
+            <div class="auth-red-circle"></div>
+
+            <div class="auth-energy-card">
+                <span>ENERGY ANALYTICS</span>
+
+                <div class="auth-bars">
+                    <i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+                <strong>POWERING RESEARCH</strong>
+            </div>
+
+            <div class="auth-bolt">⚡</div>
+        </div>
+
+        <div class="auth-tagline">
+            Explore. Analyze. Discover.
+        </div>
+    </div>
+
+    <div class="auth-form-area">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">⚡</div>
+
+            <span class="auth-small-title">CREATE YOUR ACCOUNT</span>
+
+            <h2>Get Started!</h2>
+
+            <p class="auth-subtitle">
+                Fill in the details below to join ResearchHub.
+            </p>
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="auth-form-group">
+                    {{ form.email.label }}
+                    {{ form.email(
+                        class="auth-input",
+                        placeholder="Enter your email"
+                    ) }}
+
+                    {% for error in form.email.errors %}
+                        <small class="auth-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-form-group">
+                    {{ form.password.label }}
+                    {{ form.password(
+                        class="auth-input",
+                        placeholder="Create a password"
+                    ) }}
+
+                    {% for error in form.password.errors %}
+                        <small class="auth-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-form-group">
+                    {{ form.confirm_password.label }}
+                    {{ form.confirm_password(
+                        class="auth-input",
+                        placeholder="Confirm your password"
+                    ) }}
+
+                    {% for error in form.confirm_password.errors %}
+                        <small class="auth-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(
+                    class="auth-submit",
+                    value="Create Account →"
+                ) }}
+            </form>
+
+            <div class="auth-divider">
+                <span>ALREADY A MEMBER?</span>
+            </div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign In</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

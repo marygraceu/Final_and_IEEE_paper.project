@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <div class="profile-hero">
+        <div>
+            <span class="profile-label">ACCOUNT SETTINGS</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and profile picture.</p>
+        </div>
+
+        <div class="profile-hero-icon">👤</div>
+    </div>
+
+    <div class="profile-layout">
+
+        <div class="profile-card profile-overview">
+            <div class="profile-picture-wrapper">
+                {% if current_user.image_filename %}
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}"
+                        alt="Profile Picture"
+                        class="profile-picture">
+                {% else %}
+                    <div class="profile-picture-placeholder">👤</div>
+                {% endif %}
+            </div>
+
+            <h2>{{ current_user.display_name or 'Name not set' }}</h2>
+            <p class="profile-email">{{ current_user.email }}</p>
+
+            <span class="profile-role">
+                {{ current_user.role|capitalize }}
+            </span>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-detail">
+                <span>Display Name</span>
+                <strong>{{ current_user.display_name or 'Not set' }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Email Address</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Account Role</span>
+                <strong>{{ current_user.role|capitalize }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-card profile-edit">
+            <div class="profile-section-heading">
+                <span class="profile-label">PERSONAL INFORMATION</span>
+                <h2>Update Profile</h2>
+                <p>Update your display name or upload a new profile picture.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data"
+                  class="profile-form">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="profile-form-field">
+                    <label for="display-name">Display Name</label>
+                    <input
+                        type="text"
+                        id="display-name"
+                        name="display_name"
+                        value="{{ current_user.display_name or '' }}"
+                        placeholder="Enter your display name"
+                        required>
+                </div>
+
+                <div class="profile-form-field">
+                    <label for="profile-image">Profile Picture</label>
+                    <input
+                        type="file"
+                        id="profile-image"
+                        name="profile_image"
+                        accept=".jpg,.jpeg,.png">
+                    <small>Accepted formats: JPG, JPEG, and PNG.</small>
+                </div>
+
+                <button type="submit" class="profile-save-button">
+                    Save Changes
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

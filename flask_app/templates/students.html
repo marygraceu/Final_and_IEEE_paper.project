@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+
+<section class="students-page">
+
+    <div class="students-hero">
+        <div>
+            <span class="students-label">STUDENT MANAGEMENT</span>
+            <h1>Students Directory</h1>
+            <p>Manage and view the registered students in the system.</p>
+        </div>
+
+        <div class="students-role">
+            <span>Logged in as</span>
+            <strong>{{ current_user.display_name or current_user.email }}</strong>
+            <small>{{ current_user.role|capitalize }}</small>
+        </div>
+    </div>
+
+    <div class="students-summary">
+        <div class="students-summary-card">
+            <div class="summary-icon">👥</div>
+            <div>
+                <span>Total Students</span>
+                <h2>{{ students|length }}</h2>
+                <p>Registered student records</p>
+            </div>
+        </div>
+
+        <div class="students-summary-card">
+            <div class="summary-icon">🎓</div>
+            <div>
+                <span>Account Role</span>
+                <h2>{{ current_user.role|capitalize }}</h2>
+                <p>Your current access level</p>
+            </div>
+        </div>
+    </div>
+
+    {% if current_user.role == 'admin' %}
+    <div class="students-panel add-student-panel">
+        <div class="students-panel-heading">
+            <div>
+                <span class="students-label">ADMINISTRATION</span>
+                <h2>Add New Student</h2>
+                <p>Enter the student's information below.</p>
+            </div>
+            <span class="panel-icon">＋</span>
+        </div>
+
+        <form method="POST" action="{{ url_for('add_student') }}"
+              class="add-student-form">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="student-form-field">
+                <label for="student-name">Full Name</label>
+                <input type="text" id="student-name" name="name"
+                       placeholder="Enter full name" required>
+            </div>
+
+            <div class="student-form-field">
+                <label for="student-email">Email Address</label>
+                <input type="email" id="student-email" name="email"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <button type="submit" class="add-student-button">
+                Add Student
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="students-panel directory-panel">
+        <div class="students-panel-heading">
+            <div>
+                <span class="students-label">DIRECTORY</span>
+                <h2>Student List</h2>
+                <p>View the student records currently available.</p>
+            </div>
+            <span class="student-count">{{ students|length }} Records</span>
+        </div>
+
+        {% if students %}
+        <div class="students-table-wrapper">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        {% if current_user.role == 'admin' %}
+                        <th>Action</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            <strong>{{ student.full_name }}</strong>
+                        </td>
+                        <td>{{ student.email }}</td>
+
+                        {% if current_user.role == 'admin' %}
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('delete_student', id=student.id) }}"
+                                  class="delete-student-form">
+
+                                <input type="hidden" name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="delete-student-button">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="students-empty-state">
+            <div>📚</div>
+            <h3>No Students Yet</h3>
+            <p>There are currently no student records available.</p>
+            {% if current_user.role == 'admin' %}
+            <span>Add a student using the form above.</span>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</section>
+
+{% endblock %}

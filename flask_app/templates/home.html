@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | ResearchHub{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+        <span class="hero-label">ENERGY DATA SCIENCE PROJECT</span>
+
+        <h1>
+            Explore. Analyze.<br>
+            <span>Discover.</span>
+        </h1>
+
+        <p class="hero-description">
+            Understanding battery charging and discharging behavior
+            through data analysis and visualization.
+        </p>
+
+        <div class="hero-buttons">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('research') }}" class="btn btn-red">
+                    Explore Research <span>→</span>
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-red">
+                    Get Started <span>→</span>
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-outline">
+                    Learn More
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-circle circle-one"></div>
+        <div class="visual-circle circle-two"></div>
+
+        <div class="energy-illustration">
+            <div class="energy-symbol">⚡</div>
+            <div class="energy-card">
+                <span>ENERGY</span>
+                <div class="energy-bars">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+                <strong>DATA ANALYTICS</strong>
+            </div>
+            <div class="energy-caption">Smart Energy Research</div>
+        </div>
+    </div>
+
+</section>
+
+<section class="features-section">
+
+    <div class="section-heading">
+        <span>WHAT YOU CAN EXPLORE</span>
+        <h2>Research Made <span>Meaningful.</span></h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon red-icon">▤</div>
+            <h3>Dataset Analysis</h3>
+            <p>Examine energy data and understand battery operation.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon yellow-icon">▥</div>
+            <h3>Data Visualization</h3>
+            <p>Explore patterns through charts and graphical representations.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon red-icon">⌕</div>
+            <h3>Research Insights</h3>
+            <p>Discover relationships among load, PV, battery power, and SOC.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon yellow-icon">⚡</div>
+            <h3>Energy Research</h3>
+            <p>Understand peak shaving and battery discharge behavior.</p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="project-section">
+
+    <div class="project-text">
+        <span class="hero-label">OUR RESEARCH FOCUS</span>
+        <h2>Peak Shaving <span>Discharge</span></h2>
+
+        <p>
+            This research examines battery charging and discharging behavior
+            in a grid-connected photovoltaic energy management system.
+            It uses operational data to explore battery power, state of charge,
+            photovoltaic generation, and electrical load.
+        </p>
+
+        <a href="{{ url_for('about') }}" class="text-link">
+            Discover the project →
+        </a>
+    </div>
+
+    <div class="project-highlight">
+        <div class="highlight-symbol">⚡</div>
+        <h3>Smart Energy</h3>
+        <p>Data-driven understanding of energy management.</p>
+    </div>
+
+</section>
+
+<section class="closing-section">
+    <h2>Better Data. <span>Brighter Future.</span></h2>
+    <p>Explore. Analyze. Discover.</p>
+</section>
+
+{% endblock %}

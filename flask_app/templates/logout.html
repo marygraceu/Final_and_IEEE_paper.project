@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="logout-container">
+    <div class="logout-icon">✓</div>
+
+    <h1>Successfully Logged Out!</h1>
+
+    <p>You have safely signed out of the Peak Shaving Discharge Research System.</p>
+
+    <a href="{{ url_for('login') }}" class="login-link">
+        Sign In Again
+    </a>
+</div>
+
+<style>
+.logout-container {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.logout-icon {
+    font-size: 70px;
+    color: #28a745;
+    animation: popIn 0.7s ease-out;
+}
+
+.login-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+</style>
+{% endblock %}

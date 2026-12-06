@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ResearchHub | Peak Shaving Discharge{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="brand">
+            <div class="brand-icon">R</div>
+            <span>Research<span class="brand-highlight">Hub</span></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('students') }}">Students</a>
+                <a href="{{ url_for('research') }}">Research</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+
+                <form method="POST" action="{{ url_for('logout') }}" class="nav-logout">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-red">Logout</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-login">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-yellow">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for msg in messages %}
+                        <div class="flash-message">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if current_user.is_authenticated %}
+            <div class="welcome-strip">
+                Welcome back,
+                <strong>{{ current_user.display_name or current_user.email }}</strong>!
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">Research<span>Hub</span></div>
+        <p>Explore. Analyze. Discover.</p>
+        <small>© 2026 Peak Shaving Discharge Research System. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>
